@@ -4,7 +4,10 @@
 {% liquid
   assign eyebrow = section.settings.eyebrow | replace: '[product]', product.title
   assign heading = section.settings.heading | replace: '[product]', product.title
-  assign items = product.metafields.custom.why_benefits.value
+  assign items = empty
+  if section.settings.use_product_data
+    assign items = product.metafields.custom.why_benefits.value
+  endif
   assign blocks = section.blocks | where: 'type', 'benefit'
   assign count = items.size | plus: 0
   if count == 0
@@ -174,6 +177,13 @@
   "tag": "section",
   "class": "chopinrx-tx-benefits-section",
   "settings": [
+        {
+          "type": "checkbox",
+          "id": "use_product_data",
+          "label": "Use product metafield entries",
+          "info": "Turn off to show this section's own blocks instead of the product's entries.",
+          "default": true
+        },
     {
       "type": "paragraph",
       "content": "Items come from the product's Why benefits custom field. The blocks below are only used when it is empty. [product] is replaced by the product name."

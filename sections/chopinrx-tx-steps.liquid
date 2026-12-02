@@ -4,7 +4,10 @@
 {% liquid
   assign eyebrow = section.settings.eyebrow | replace: '[product]', product.title
   assign heading = section.settings.heading | replace: '[product]', product.title
-  assign items = product.metafields.custom.how_steps.value
+  assign items = empty
+  if section.settings.use_product_data
+    assign items = product.metafields.custom.how_steps.value
+  endif
   assign blocks = section.blocks | where: 'type', 'step'
   assign count = items.size | plus: 0
   if count == 0
@@ -228,6 +231,13 @@
   "tag": "section",
   "class": "chopinrx-tx-steps-section",
   "settings": [
+        {
+          "type": "checkbox",
+          "id": "use_product_data",
+          "label": "Use product metafield entries",
+          "info": "Turn off to show this section's own blocks instead of the product's entries.",
+          "default": true
+        },
     {
       "type": "paragraph",
       "content": "Steps come from the product's How steps custom field. The blocks below are only used when it is empty."

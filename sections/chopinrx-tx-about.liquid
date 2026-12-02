@@ -6,7 +6,10 @@
   assign eyebrow = section.settings.eyebrow | replace: '[product]', product.title
   assign heading = section.settings.heading | replace: '[product]', product.title
   assign image = section.settings.image | default: product.featured_media.preview_image
-  assign highlights = product.metafields.custom.highlights.value
+  assign highlights = empty
+  if section.settings.use_product_data
+    assign highlights = product.metafields.custom.highlights.value
+  endif
   assign items = section.blocks | where: 'type', 'point'
   assign has_points = false
   if highlights.size > 0 or items.size > 0
@@ -182,6 +185,13 @@
   "tag": "section",
   "class": "chopinrx-tx-about-section",
   "settings": [
+        {
+          "type": "checkbox",
+          "id": "use_product_data",
+          "label": "Use product metafield entries",
+          "info": "Turn off to show this section's own blocks instead of the product's highlights.",
+          "default": true
+        },
     {
       "type": "paragraph",
       "content": "The check list comes from the product's Highlights custom field. The points below are only used when it is empty. [product] is replaced by the product name."

@@ -8,7 +8,7 @@
   assign variant = product.selected_or_first_available_variant
 
   assign eyebrow = product.metafields.custom.goal.value | default: section.settings.eyebrow
-  assign summary = product.metafields.custom.summary.value
+  assign summary = section.settings.summary | default: product.metafields.custom.summary.value
   if summary == blank
     assign summary = product.description | strip_html | truncatewords: 24
   endif
@@ -315,6 +315,12 @@
   "tag": "section",
   "class": "chopinrx-tx-hero-section",
   "settings": [
+        {
+          "type": "text",
+          "id": "summary",
+          "label": "Summary",
+          "info": "Overrides the product's summary metafield. Leave empty to use it."
+        },
     {
       "type": "paragraph",
       "content": "Eyebrow, summary, course length and the accordions come from the product's custom fields (Goal, Summary, Course length, Detail rows). The button links to the product's MyDose intake."
