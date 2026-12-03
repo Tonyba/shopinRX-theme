@@ -91,42 +91,6 @@
     },
     "benefits": {
       "type": "chopinrx-tx-benefits",
-      "blocks": {
-        "benefit_1": {
-          "type": "benefit",
-          "settings": {
-            "title": "Cellular Energy Support",
-            "text": "Targets underlying cellular pathways involved in energy production and mitochondrial function."
-          }
-        },
-        "benefit_2": {
-          "type": "benefit",
-          "settings": {
-            "title": "Recovery & Vitality",
-            "text": "Designed to support recovery, sleep quality, and day-to-day vitality under provider guidance."
-          }
-        },
-        "benefit_3": {
-          "type": "benefit",
-          "settings": {
-            "title": "Provider-Guided Care",
-            "text": "An independent licensed provider reviews your case before any treatment decision is made."
-          }
-        },
-        "benefit_4": {
-          "type": "benefit",
-          "settings": {
-            "title": "Ongoing Support",
-            "text": "Ongoing provider access is available to adjust your protocol as your goals evolve."
-          }
-        }
-      },
-      "block_order": [
-        "benefit_1",
-        "benefit_2",
-        "benefit_3",
-        "benefit_4"
-      ],
       "settings": {
         "eyebrow": "02 / Benefits",
         "heading": "{{ product.metafields.custom.why_heading.value }}"
