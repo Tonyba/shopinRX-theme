@@ -91,8 +91,6 @@
     },
     "benefits": {
       "type": "chopinrx-tx-benefits",
-      "blocks": {},
-      "block_order": [],
       "settings": {
         "eyebrow": "02 / Benefits",
         "heading": "{{ product.metafields.custom.why_heading.value }}"
