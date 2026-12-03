@@ -52,6 +52,7 @@
         "primary_label": "Shop by goal",
         "primary_url": "#shop-by-goal",
         "secondary_label": "Help me choose",
+        "secondary_style": "outline",
         "secondary_url": "#find-your-program-mens",
         "tertiary_label": "Full treatment menu",
         "tertiary_url": "#full-menu",
@@ -135,6 +136,31 @@
         "label": "On this page"
       }
     },
+    "flagship": {
+      "type": "chopinrx-programs",
+      "settings": {
+        "eyebrow": "Flagship Programs",
+        "heading": "Start With A Flagship Program",
+        "collection": "",
+        "products_count": 3,
+        "products": [
+          "vitality-stack",
+          "orforglipron",
+          "tesamorelin",
+          "recomp-stack",
+          "metabolic-reset",
+          "tirzepatide-b12"
+        ],
+        "hidden_products": [],
+        "price_prefix": "From",
+        "price_unit": "/mo",
+        "card_cta_label": "Start intake",
+        "badge_tag": "popular",
+        "badge_label": "Most Popular",
+        "cta_label": "",
+        "cta_url": ""
+      }
+    },
     "goals": {
       "type": "chopinrx-shop-by-goal",
       "blocks": {
@@ -145,41 +171,38 @@
             "subtitle": "GLP-1 and needle-free options"
           }
         },
-        "pick_02": {
+        "pick_w1": {
           "type": "pick",
           "settings": {
             "label": "Recommended start",
-            "product": "retatrutide-b12",
-            "name": "Retatrutide Protocol*",
-            "subtitle": "Retatrutide + B12",
-            "form": "Weekly injection",
+            "product": "recomp-stack",
+            "name": "",
+            "subtitle": "",
+            "form": "Injection",
             "variant_form": ""
-          },
-          "disabled": true
+          }
         },
-        "pick_03": {
+        "pick_w2": {
           "type": "pick",
           "settings": {
             "label": "Also consider",
             "product": "tirzepatide-b12",
-            "name": "Tirzepatide Protocol",
-            "subtitle": "Dual GIP/GLP-1 with B12 or B6",
+            "name": "",
+            "subtitle": "",
             "form": "Weekly injection",
             "variant_form": ""
-          },
-          "disabled": true
+          }
         },
-        "pick_04": {
+        "pick_w3": {
           "type": "pick",
           "settings": {
-            "label": "Needle-free option",
-            "product": "bupropion-naltrexone",
-            "name": "Oral Weight Protocol",
-            "subtitle": "Bupropion + Naltrexone",
-            "form": "Capsule",
+            "label": "Also consider",
+            "product": "orforglipron",
+            "name": "",
+            "subtitle": "",
+            "form": "Daily pill",
             "variant_form": ""
-          },
-          "disabled": true
+          }
         },
         "goal_05": {
           "type": "goal",
@@ -268,17 +291,16 @@
             "variant_form": ""
           }
         },
-        "pick_14": {
+        "pick_define": {
           "type": "pick",
           "settings": {
             "label": "Also consider",
-            "product": "cjc-1295-ipamorelin",
-            "name": "CJC + Ipamorelin",
-            "subtitle": "GH-axis peptide pair",
-            "form": "Injection",
+            "product": "tesamorelin",
+            "name": "",
+            "subtitle": "",
+            "form": "",
             "variant_form": ""
-          },
-          "disabled": true
+          }
         },
         "pick_15": {
           "type": "pick",
@@ -291,11 +313,51 @@
             "variant_form": ""
           }
         },
+        "goal_sleep": {
+          "type": "goal",
+          "settings": {
+            "title": "Sleep better",
+            "subtitle": "Sleep and recovery"
+          }
+        },
+        "pick_sleep": {
+          "type": "pick",
+          "settings": {
+            "label": "Recommended start",
+            "product": "cjc-1295-ipamorelin",
+            "name": "",
+            "subtitle": "",
+            "form": "",
+            "variant_form": ""
+          }
+        },
         "goal_16": {
           "type": "goal",
           "settings": {
             "title": "Age well",
             "subtitle": "Energy and longevity"
+          }
+        },
+        "pick_fs": {
+          "type": "pick",
+          "settings": {
+            "label": "Recommended start",
+            "product": "vitality-stack",
+            "name": "",
+            "subtitle": "",
+            "form": "Injection",
+            "variant_form": ""
+          }
+        },
+        "pick_mr": {
+          "type": "pick",
+          "settings": {
+            "label": "Also consider",
+            "product": "metabolic-reset",
+            "name": "",
+            "subtitle": "",
+            "form": "Injection",
+            "variant_form": ""
           }
         },
         "pick_17": {
@@ -308,30 +370,6 @@
             "form": "Injection or film strip",
             "variant_form": ""
           }
-        },
-        "pick_18": {
-          "type": "pick",
-          "settings": {
-            "label": "Also consider",
-            "product": "mic-b12-l-carnitine",
-            "name": "Lipotropic Boost",
-            "subtitle": "Lipotropics + B12",
-            "form": "Injection or capsule",
-            "variant_form": ""
-          },
-          "disabled": true
-        },
-        "pick_19": {
-          "type": "pick",
-          "settings": {
-            "label": "Also consider",
-            "product": "glutathione",
-            "name": "Glutathione",
-            "subtitle": "Antioxidant support",
-            "form": "Injection or nasal spray",
-            "variant_form": ""
-          },
-          "disabled": true
         },
         "goal_20": {
           "type": "goal",
@@ -362,87 +400,75 @@
             "variant_form": ""
           }
         },
-        "pick_w1": {
+        "pick_02": {
           "type": "pick",
+          "disabled": true,
           "settings": {
             "label": "Recommended start",
-            "product": "recomp-stack",
-            "name": "",
-            "subtitle": "",
-            "form": "Injection",
-            "variant_form": ""
-          }
-        },
-        "pick_w2": {
-          "type": "pick",
-          "settings": {
-            "label": "Also consider",
-            "product": "tirzepatide-b12",
-            "name": "",
-            "subtitle": "",
+            "product": "retatrutide-b12",
+            "name": "Retatrutide Protocol*",
+            "subtitle": "Retatrutide + B12",
             "form": "Weekly injection",
             "variant_form": ""
           }
         },
-        "pick_w3": {
+        "pick_03": {
           "type": "pick",
+          "disabled": true,
           "settings": {
             "label": "Also consider",
-            "product": "orforglipron",
-            "name": "",
-            "subtitle": "",
-            "form": "Daily pill",
+            "product": "tirzepatide-b12",
+            "name": "Tirzepatide Protocol",
+            "subtitle": "Dual GIP/GLP-1 with B12 or B6",
+            "form": "Weekly injection",
             "variant_form": ""
           }
         },
-        "pick_define": {
+        "pick_04": {
           "type": "pick",
+          "disabled": true,
           "settings": {
-            "label": "Also consider",
-            "product": "tesamorelin",
-            "name": "",
-            "subtitle": "",
-            "form": "",
+            "label": "Needle-free option",
+            "product": "bupropion-naltrexone",
+            "name": "Oral Weight Protocol",
+            "subtitle": "Bupropion + Naltrexone",
+            "form": "Capsule",
             "variant_form": ""
           }
         },
-        "goal_sleep": {
-          "type": "goal",
-          "settings": {
-            "title": "Sleep better",
-            "subtitle": "Sleep and recovery"
-          }
-        },
-        "pick_sleep": {
+        "pick_14": {
           "type": "pick",
+          "disabled": true,
           "settings": {
-            "label": "Recommended start",
+            "label": "Also consider",
             "product": "cjc-1295-ipamorelin",
-            "name": "",
-            "subtitle": "",
-            "form": "",
-            "variant_form": ""
-          }
-        },
-        "pick_fs": {
-          "type": "pick",
-          "settings": {
-            "label": "Recommended start",
-            "product": "vitality-stack",
-            "name": "",
-            "subtitle": "",
+            "name": "CJC + Ipamorelin",
+            "subtitle": "GH-axis peptide pair",
             "form": "Injection",
             "variant_form": ""
           }
         },
-        "pick_mr": {
+        "pick_18": {
           "type": "pick",
+          "disabled": true,
           "settings": {
             "label": "Also consider",
-            "product": "metabolic-reset",
-            "name": "",
-            "subtitle": "",
-            "form": "Injection",
+            "product": "mic-b12-l-carnitine",
+            "name": "Lipotropic Boost",
+            "subtitle": "Lipotropics + B12",
+            "form": "Injection or capsule",
+            "variant_form": ""
+          }
+        },
+        "pick_19": {
+          "type": "pick",
+          "disabled": true,
+          "settings": {
+            "label": "Also consider",
+            "product": "glutathione",
+            "name": "Glutathione",
+            "subtitle": "Antioxidant support",
+            "form": "Injection or nasal spray",
             "variant_form": ""
           }
         }
@@ -488,7 +514,8 @@
         "intake_note": "1 intake",
         "price_prefix": "From",
         "price_unit": "/mo",
-        "cta_label": "Start intake"
+        "cta_label": "Start intake",
+        "provider_note": "A licensed provider decides if it's right for you."
       }
     },
     "protocols": {
@@ -518,22 +545,22 @@
         "group_04": {
           "type": "group",
           "settings": {
-            "title": "Weight",
+            "title": "Weight Loss",
             "subtitle": "GLP-1 and non-GLP-1 options",
             "tag": "",
             "anchor": ""
           }
         },
-        "protocol_05": {
+        "protocol_recomp": {
           "type": "protocol",
           "settings": {
-            "title": "Retatrutide Protocol*",
-            "subtitle": "Triple-agonist weight protocol with B12",
+            "title": "Recomp Stack",
+            "subtitle": "Tirzepatide + B12 with CJC-1295 + Ipamorelin",
             "products": [
-              "retatrutide-b12"
+              "recomp-stack"
             ],
             "form": "",
-            "featured": false
+            "featured": true
           }
         },
         "protocol_06": {
@@ -545,6 +572,30 @@
               "tirzepatide-b12",
               "tirzepatide-b6",
               "tirzepatide-ondansetron"
+            ],
+            "form": "",
+            "featured": false
+          }
+        },
+        "protocol_foundayo": {
+          "type": "protocol",
+          "settings": {
+            "title": "Foundayo",
+            "subtitle": "Needle-free daily GLP-1 pill",
+            "products": [
+              "orforglipron"
+            ],
+            "form": "",
+            "featured": false
+          }
+        },
+        "protocol_metabolic": {
+          "type": "protocol",
+          "settings": {
+            "title": "Metabolic Reset",
+            "subtitle": "MOTS-c + B12 metabolic protocol",
+            "products": [
+              "metabolic-reset"
             ],
             "form": "",
             "featured": false
@@ -587,6 +638,18 @@
               "lipo-mino-l-carnitine",
               "lipo-b6-mic-choline",
               "mic-b12-l-carnitine"
+            ],
+            "form": "",
+            "featured": false
+          }
+        },
+        "protocol_05": {
+          "type": "protocol",
+          "settings": {
+            "title": "Retatrutide Protocol*",
+            "subtitle": "Triple-agonist weight protocol with B12",
+            "products": [
+              "retatrutide-b12"
             ],
             "form": "",
             "featured": false
@@ -694,65 +757,6 @@
             "featured": false
           }
         },
-        "group_19": {
-          "type": "group",
-          "settings": {
-            "title": "Hair",
-            "subtitle": "Topical regrowth formulas",
-            "tag": "",
-            "anchor": ""
-          }
-        },
-        "protocol_20": {
-          "type": "protocol",
-          "settings": {
-            "title": "Hair Regrowth Spray",
-            "subtitle": "Three formulas, one intake each",
-            "products": [
-              "minoxidil-finasteride-tretinoin",
-              "minoxidil-finasteride-latanoprost-ketoconazole",
-              "minoxidil-finasteride-tretinoin-fluocinolone"
-            ],
-            "form": "",
-            "featured": false
-          }
-        },
-        "protocol_recomp": {
-          "type": "protocol",
-          "settings": {
-            "title": "Recomp Stack",
-            "subtitle": "Tirzepatide + B12 with CJC-1295 + Ipamorelin",
-            "products": [
-              "recomp-stack"
-            ],
-            "form": "",
-            "featured": true
-          }
-        },
-        "protocol_foundayo": {
-          "type": "protocol",
-          "settings": {
-            "title": "Foundayo",
-            "subtitle": "Needle-free daily GLP-1 pill",
-            "products": [
-              "orforglipron"
-            ],
-            "form": "",
-            "featured": false
-          }
-        },
-        "protocol_metabolic": {
-          "type": "protocol",
-          "settings": {
-            "title": "Metabolic Reset",
-            "subtitle": "MOTS-c + B12 metabolic protocol",
-            "products": [
-              "metabolic-reset"
-            ],
-            "form": "",
-            "featured": false
-          }
-        },
         "protocol_define": {
           "type": "protocol",
           "settings": {
@@ -781,6 +785,29 @@
             "subtitle": "MOTS-c + NAD+ energy protocol",
             "products": [
               "vitality-stack"
+            ],
+            "form": "",
+            "featured": false
+          }
+        },
+        "group_19": {
+          "type": "group",
+          "settings": {
+            "title": "Hair",
+            "subtitle": "Topical regrowth formulas",
+            "tag": "",
+            "anchor": ""
+          }
+        },
+        "protocol_20": {
+          "type": "protocol",
+          "settings": {
+            "title": "Hair Regrowth Spray",
+            "subtitle": "Three formulas, one intake each",
+            "products": [
+              "minoxidil-finasteride-tretinoin",
+              "minoxidil-finasteride-latanoprost-ketoconazole",
+              "minoxidil-finasteride-tretinoin-fluocinolone"
             ],
             "form": "",
             "featured": false
@@ -826,7 +853,9 @@
         "form_label": "Form:",
         "price_prefix": "From",
         "price_unit": "/mo",
-        "cta_label": "Start intake"
+        "cta_label": "Start intake",
+        "course_label": "Course:",
+        "provider_note": "A licensed provider decides if it's right for you."
       }
     },
     "menu": {
@@ -900,7 +929,8 @@
         "pick_label": "Choose your form",
         "price_prefix": "From",
         "price_unit": "/mo",
-        "cta_label": "Start intake"
+        "cta_label": "Start intake",
+        "provider_note": "A licensed provider decides if it's right for you."
       }
     },
     "steps": {
@@ -1005,31 +1035,6 @@
         "eyebrow": "FAQ",
         "heading": "Good questions",
         "body": ""
-      }
-    },
-    "flagship": {
-      "type": "chopinrx-programs",
-      "settings": {
-        "eyebrow": "Flagship Programs",
-        "heading": "Start With A Flagship Program",
-        "collection": "",
-        "products": [
-          "vitality-stack",
-          "orforglipron",
-          "tesamorelin",
-          "recomp-stack",
-          "metabolic-reset",
-          "tirzepatide-b12"
-        ],
-        "products_count": 3,
-        "price_prefix": "From",
-        "price_unit": "/mo",
-        "card_cta_label": "Start intake",
-        "badge_tag": "popular",
-        "badge_label": "Most Popular",
-        "cta_label": "",
-        "cta_url": "",
-        "hidden_products": []
       }
     }
   },
