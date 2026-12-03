@@ -1,17 +1,16 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
 {
   "sections": {
     "hero": {
       "type": "chopinrx-tx-hero",
-      "settings": {
-        "eyebrow": "Treatment",
-        "cta_label": "Get started",
-        "soon_label": "Coming soon",
-        "price_prefix": "From",
-        "price_unit": "/mo",
-        "compare_label": "Regular price",
-        "course_label": "Course:",
-        "placeholder_label": "Vial · placeholder"
-      },
       "blocks": {
         "badge_1": {
           "type": "badge",
@@ -32,13 +31,20 @@
       "block_order": [
         "badge_1",
         "detail_1"
-      ]
+      ],
+      "settings": {
+        "eyebrow": "Treatment",
+        "cta_label": "Get started",
+        "soon_label": "Coming soon",
+        "price_prefix": "From",
+        "price_unit": "/mo",
+        "compare_label": "Regular price",
+        "course_label": "Course:",
+        "placeholder_label": "Vial · placeholder"
+      }
     },
     "marquee": {
       "type": "chopinrx-tx-marquee",
-      "settings": {
-        "speed": 40
-      },
       "blocks": {
         "item_1": {
           "type": "item",
@@ -70,7 +76,10 @@
         "item_2",
         "item_3",
         "item_4"
-      ]
+      ],
+      "settings": {
+        "speed": 40
+      }
     },
     "about": {
       "type": "chopinrx-tx-about",
@@ -78,16 +87,10 @@
         "image": "{{ product.metafields.custom.benefits_image.value }}",
         "eyebrow": "01 / About [product]",
         "heading": "{{ product.metafields.custom.benefits_heading.value }}"
-      },
-      "blocks": {},
-      "block_order": []
+      }
     },
     "benefits": {
       "type": "chopinrx-tx-benefits",
-      "settings": {
-        "eyebrow": "02 / Benefits",
-        "heading": "{{ product.metafields.custom.why_heading.value }}"
-      },
       "blocks": {
         "benefit_1": {
           "type": "benefit",
@@ -123,16 +126,14 @@
         "benefit_2",
         "benefit_3",
         "benefit_4"
-      ]
+      ],
+      "settings": {
+        "eyebrow": "02 / Benefits",
+        "heading": "{{ product.metafields.custom.why_heading.value }}"
+      }
     },
     "steps": {
       "type": "chopinrx-tx-steps",
-      "settings": {
-        "eyebrow": "03 / How it works",
-        "heading": "{{ product.metafields.custom.how_heading.value }}",
-        "cta_label": "",
-        "image": "shopify://shop_images/Chopin_RX_-_Warm_Telemedicine_Consultation.webp"
-      },
       "blocks": {
         "step_1": {
           "type": "step",
@@ -160,20 +161,16 @@
         "step_1",
         "step_2",
         "step_3"
-      ]
+      ],
+      "settings": {
+        "image": "shopify://shop_images/Chopin_RX_-_Warm_Telemedicine_Consultation.webp",
+        "eyebrow": "03 / How it works",
+        "heading": "{{ product.metafields.custom.how_heading.value }}",
+        "cta_label": ""
+      }
     },
     "compare": {
       "type": "chopinrx-tx-compare",
-      "settings": {
-        "eyebrow": "",
-        "heading": "How we compare",
-        "us_label": "Chopin Wellness",
-        "them_label": "Clinics, med spas and online vendors",
-        "note": "You are only charged after a provider approves your prescription.",
-        "cta_label": "Get started",
-        "us_image": "shopify://shop_images/Chopin_Wellness_-_Modern_Doctor_Reviewing_Medical_Tablet.webp",
-        "them_image": "shopify://shop_images/chx-about-trust.jpg"
-      },
       "blocks": {
         "row_1": {
           "type": "row",
@@ -217,15 +214,20 @@
         "row_3",
         "row_4",
         "row_5"
-      ]
+      ],
+      "settings": {
+        "eyebrow": "",
+        "heading": "How we compare",
+        "us_image": "shopify://shop_images/Chopin_Wellness_-_Modern_Doctor_Reviewing_Medical_Tablet.webp",
+        "us_label": "Chopin Wellness",
+        "them_image": "shopify://shop_images/chx-about-trust.jpg",
+        "them_label": "Clinics, med spas and online vendors",
+        "cta_label": "Get started",
+        "note": "You are only charged after a provider approves your prescription."
+      }
     },
     "reviews": {
       "type": "chopinrx-tx-reviews",
-      "settings": {
-        "eyebrow": "04 / Testimonials",
-        "heading": "Hear it from others",
-        "rating_label": "Rating:"
-      },
       "blocks": {
         "review_1": {
           "type": "review",
@@ -283,7 +285,12 @@
         "review_4",
         "review_5",
         "review_6"
-      ]
+      ],
+      "settings": {
+        "eyebrow": "04 / Testimonials",
+        "heading": "Hear it from others",
+        "rating_label": "Rating:"
+      }
     },
     "related": {
       "type": "chopinrx-tx-related",
@@ -298,12 +305,6 @@
     },
     "faq": {
       "type": "chopinrx-tx-faq",
-      "settings": {
-        "eyebrow": "06 / Frequently asked questions",
-        "heading": "Questions? We have answers",
-        "text": "",
-        "cta_label": ""
-      },
       "blocks": {
         "question_1": {
           "type": "question",
@@ -352,7 +353,13 @@
         "question_3",
         "question_4",
         "question_5"
-      ]
+      ],
+      "settings": {
+        "eyebrow": "06 / Frequently asked questions",
+        "heading": "Questions? We have answers",
+        "text": "",
+        "cta_label": ""
+      }
     }
   },
   "order": [
