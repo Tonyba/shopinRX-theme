@@ -94,8 +94,8 @@
 
 {% stylesheet %}
   .chx-txcompare {
-    /* No bottom padding: the next section's top padding is the gap. */
-    padding-block: var(--space-6) 0;
+    /* Bottom padding keeps the note off the next section's coloured surface. */
+    padding-block: var(--space-6) var(--space-16);
     background: var(--surface-card);
   }
 
@@ -243,6 +243,10 @@
   }
 
   @media (max-width: 767px) {
+    .chx-txcompare {
+      padding-block-end: var(--space-10);
+    }
+
     .chx-txcompare__grid {
       grid-template-columns: 1fr;
     }
