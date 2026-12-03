@@ -223,12 +223,13 @@
       "type": "chopinrx-tx-compare",
       "settings": {
         "eyebrow": "",
-        "heading": "",
+        "heading": "How we compare",
         "us_label": "Chopin Wellness",
         "them_label": "Clinics, med spas and online vendors",
         "note": "You are only charged after a provider approves your prescription.",
         "cta_label": "Get started",
-        "us_image": "shopify://shop_images/Chopin_Wellness_-_Modern_Doctor_Reviewing_Medical_Tablet.webp"
+        "us_image": "shopify://shop_images/Chopin_Wellness_-_Modern_Doctor_Reviewing_Medical_Tablet.webp",
+        "them_image": "shopify://shop_images/chx-about-trust.jpg"
       },
       "blocks": {
         "row_1": {
