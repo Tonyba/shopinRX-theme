@@ -340,21 +340,12 @@
       gap: var(--space-5);
     }
 
-    /* Long headings stack into a tall wall at the h1 size, so on mobile the
-       first line stays the headline and the second reads as a subheading. */
+    /* Both lines share the headline size and the accent line keeps its
+       on-dark accent colour, matching the desktop treatment. */
     .chx-hero .chx-hero__title {
       font-size: 32px;
       line-height: 1.1;
       letter-spacing: -0.03em;
-    }
-
-    /* The accent line is white on mobile, as drawn. */
-    .chx-hero .chx-hero__title-line--accent {
-      margin-block-start: var(--space-3);
-      font-size: 22px;
-      line-height: 1.3;
-      letter-spacing: -0.015em;
-      color: var(--paper-000);
     }
 
     /* The richtext body may be a paragraph or a heading, each carrying the
@@ -369,6 +360,15 @@
       line-height: 1.5;
       letter-spacing: 0;
       color: var(--text-on-dark);
+    }
+
+    /* A heading body keeps the heading face it has on desktop, scaled down. */
+    .chx-hero .chx-hero__text > :is(h1, h2, h3, h4, h5, h6) {
+      font-family: var(--font-h4--family);
+      font-weight: var(--font-h4--weight);
+      font-size: 18px;
+      line-height: 1.35;
+      letter-spacing: -0.01em;
     }
 
     .chx-hero__features {
