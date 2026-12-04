@@ -192,6 +192,7 @@
     },
     "reviews": {
       "type": "chopinrx-tx-reviews",
+      "disabled": true,
       "blocks": {
         "review_1": {
           "type": "review",
