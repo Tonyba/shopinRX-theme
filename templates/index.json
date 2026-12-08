@@ -36,12 +36,6 @@
             "text": "Treatment options selected around your health needs and goals"
           }
         },
-        "feature_2": {
-          "type": "feature",
-          "settings": {
-            "text": "Prescribing decisions made by independent, licensed clinicians"
-          }
-        },
         "feature_3": {
           "type": "feature",
           "settings": {
@@ -54,7 +48,6 @@
         "feature_TFVM6N",
         "feature_69m9LP",
         "feature_d7mLmg",
-        "feature_2",
         "feature_3"
       ],
       "custom_css": [
