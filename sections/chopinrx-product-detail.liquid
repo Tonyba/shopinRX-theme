@@ -173,6 +173,9 @@
 
         <div class="chx-pdp__price">
           <span class="chx-pdp__price-current">
+            {%- if section.settings.price_prefix != blank -%}
+              <span class="chx-pdp__price-unit">{{ section.settings.price_prefix }}</span>
+            {%- endif -%}
             <span class="chx-pdp__price-figure">{{ variant.price | money_without_trailing_zeros }}</span>
             {%- if unit != blank -%}
               <span class="chx-pdp__price-unit">{{ unit }}</span>
@@ -646,6 +649,12 @@
       "id": "eyebrow",
       "label": "Eyebrow fallback",
       "default": "Treatment"
+    },
+    {
+      "type": "text",
+      "id": "price_prefix",
+      "label": "Price prefix",
+      "default": "Starting at"
     },
     {
       "type": "text",

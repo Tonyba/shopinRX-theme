@@ -1,8 +1,8 @@
 {% doc %}
-  "From $349/mo" price line used by the health landing page cards and rows.
+  "Starting at $349/mo" price line used by the health landing page cards and rows.
 
   @param {number} amount - Price in cents.
-  @param {string} [prefix] - Text before the amount, defaults to 'From'.
+  @param {string} [prefix] - Text before the amount, defaults to 'Starting at'.
   @param {string} [unit] - Text after the amount, defaults to '/mo'.
   @param {boolean} [stack] - Puts the prefix on its own line (menu rows).
 
@@ -11,7 +11,7 @@
 {% enddoc %}
 
 {%- liquid
-  assign prefix = prefix | default: 'From'
+  assign prefix = prefix | default: 'Starting at'
   assign unit = unit | default: '/mo'
 -%}
 <p class="chx-price-from{% if stack %} chx-price-from--stack{% endif %}">
@@ -35,7 +35,7 @@
     color: var(--text-muted);
   }
 
-  /* Menu rows stack "From" over the amount and keep the unit at full weight. */
+  /* Menu rows stack the prefix over the amount and keep the unit at full weight. */
   .chx-price-from--stack .chx-price-from__prefix {
     display: block;
   }

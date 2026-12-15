@@ -15,7 +15,7 @@
         "eyebrow": "Treatment",
         "cta_label": "Get started",
         "soon_label": "Coming soon",
-        "price_prefix": "From",
+        "price_prefix": "Starting at",
         "price_unit": "/mo",
         "compare_label": "Regular price",
         "course_label": "Course:",
@@ -360,7 +360,7 @@
         "heading": "Related treatments",
         "type_collections": "program, treatment",
         "products_count": 8,
-        "price_prefix": "From",
+        "price_prefix": "Starting at",
         "price_unit": "/mo"
       }
     },

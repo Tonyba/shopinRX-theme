@@ -793,7 +793,7 @@
         "tier_names": "Essential\nEnhanced\nAdvanced",
         "intake_badge": "1 intake",
         "form_prefix": "Form:",
-        "price_prefix": "From",
+        "price_prefix": "Starting at",
         "price_unit": "/mo",
         "cta_label": "Start intake",
         "next_heading": "Where you can go next",

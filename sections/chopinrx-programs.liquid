@@ -109,12 +109,10 @@
 
             <div class="chx-program-card__price">
               <span class="chx-program-card__price-current">
-                <span class="chx-program-card__price-amount">
-                  {%- if product.price_varies and section.settings.price_prefix != blank -%}
-                    {{ section.settings.price_prefix }}&nbsp;
-                  {%- endif -%}
-                  {{- product.price | money_without_trailing_zeros -}}
-                </span>
+                {%- if section.settings.price_prefix != blank -%}
+                  <span class="chx-program-card__price-unit">{{ section.settings.price_prefix }}</span>
+                {%- endif -%}
+                <span class="chx-program-card__price-amount">{{ product.price | money_without_trailing_zeros }}</span>
                 {%- if unit != blank -%}
                   <span class="chx-program-card__price-unit">{{ unit }}</span>
                 {%- endif -%}
@@ -510,7 +508,7 @@
       "id": "price_prefix",
       "label": "Varying price prefix",
       "info": "Shown before the price when a product has more than one price.",
-      "default": "From"
+      "default": "Starting at"
     },
     {
       "type": "text",

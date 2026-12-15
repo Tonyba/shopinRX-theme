@@ -110,7 +110,12 @@
         </span>
       {% endif %}
     {% else %}
-      <span class="price">{{ price | default: '&nbsp;' }}</span>
+      {%- if product_resource.metafields.custom.mydos_link.value != blank -%}
+        {%- comment -%} Intake programs are priced per month and can step up after month 1. {%- endcomment -%}
+        <span class="price">Starting at {{ selected_variant.price | money_without_trailing_zeros }}/mo</span>
+      {%- else -%}
+        <span class="price">{{ price | default: '&nbsp;' }}</span>
+      {%- endif -%}
     {% endif %}
   {% endif %}
   {%- if selected_variant.unit_price and show_unit_price %}

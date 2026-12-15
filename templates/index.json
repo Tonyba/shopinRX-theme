@@ -126,7 +126,7 @@
         "hidden_products": [
           "retatrutide-b12"
         ],
-        "price_prefix": "From",
+        "price_prefix": "Starting at",
         "price_unit": "/mo",
         "card_cta_label": "Start intake",
         "badge_tag": "popular",
@@ -153,7 +153,7 @@
         "hidden_products": [
           "retatrutide-b12"
         ],
-        "price_prefix": "From",
+        "price_prefix": "Starting at",
         "price_unit": "/mo",
         "card_cta_label": "Start intake",
         "badge_tag": "popular",
@@ -263,7 +263,7 @@
         ],
         "primary_collection": "treatment",
         "products_count": 8,
-        "price_prefix": "From",
+        "price_prefix": "Starting at",
         "price_unit": "/mo",
         "placeholder_label": "Vial · placeholder",
         "card_cta_label": "Explore",

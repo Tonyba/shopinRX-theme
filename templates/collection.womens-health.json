@@ -174,7 +174,7 @@
           "cjc-1295-ipamorelin"
         ],
         "hidden_products": [],
-        "price_prefix": "From",
+        "price_prefix": "Starting at",
         "price_unit": "/mo",
         "card_cta_label": "Start intake",
         "badge_tag": "popular",
@@ -560,7 +560,7 @@
         "body": "<p>Pick your goal. We show a common starting point and a couple of alternatives. Each one is a single intake, and a licensed provider decides what's appropriate.</p>",
         "footnote": "Common starting points only. Your provider makes the final call at intake.",
         "intake_note": "1 intake",
-        "price_prefix": "From",
+        "price_prefix": "Starting at",
         "price_unit": "/mo",
         "cta_label": "Start intake",
         "provider_note": "A licensed provider decides if it's right for you."
@@ -961,7 +961,7 @@
         "actives_label": "Actives",
         "versions_label": "Choose a version",
         "form_label": "Form:",
-        "price_prefix": "From",
+        "price_prefix": "Starting at",
         "price_unit": "/mo",
         "cta_label": "Start intake",
         "course_label": "Course:",
@@ -1047,7 +1047,7 @@
         "branded_badge": "Branded",
         "options_label": "Available as",
         "pick_label": "Choose your form",
-        "price_prefix": "From",
+        "price_prefix": "Starting at",
         "price_unit": "/mo",
         "cta_label": "Start intake",
         "provider_note": "A licensed provider decides if it's right for you."

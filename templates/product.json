@@ -435,7 +435,7 @@
         ],
         "primary_collection": "",
         "products_count": 8,
-        "price_prefix": "From",
+        "price_prefix": "Starting at",
         "price_unit": "/mo",
         "placeholder_label": "Vial · placeholder",
         "card_cta_label": "Explore",
