@@ -6,6 +6,8 @@
  * the intake dialog, on the branded intake.chopinwellness.com host. That host
  * only allows framing from chopinwellness.com (CSP frame-ancestors), so on any
  * other domain (myshopify preview, theme editor) the link opens as a page.
+ *
+ * An intake shows the consent step first and loads the form once it is accepted.
  */
 (function () {
   const dialog = document.querySelector('[data-chx-intake]');
@@ -14,6 +16,7 @@
   const frame = dialog.querySelector('[data-chx-intake-frame]');
   const title = dialog.querySelector('[data-chx-intake-title]');
   const closeButton = dialog.querySelector('.chx-intake__close');
+  const consent = dialog.querySelector('[data-chx-intake-consent]');
   const INTAKE_HOST = 'intake.chopinwellness.com';
   const SOURCE_HOSTS = ['app.mydose.ai', INTAKE_HOST];
   const host = window.location.hostname;
@@ -26,6 +29,7 @@
   };
 
   let opener = null;
+  let pendingSrc = null;
 
   const linkKind = (url) => {
     if (url.pathname.startsWith('/patient/book-consultation/')) return 'intake';
@@ -57,9 +61,24 @@
     title.textContent = kind.title;
     closeButton.setAttribute('aria-label', kind.close);
     frame.setAttribute('title', kind.frame);
-    if (frame.getAttribute('src') !== src) frame.setAttribute('src', src);
+    // Every intake asks again, with the box unchecked.
+    const needsConsent = kindKey === 'intake';
+    consent.reset();
+    consent.hidden = !needsConsent;
+    frame.hidden = needsConsent;
+    pendingSrc = src;
+    if (!needsConsent) frame.setAttribute('src', src);
     dialog.showModal();
   };
+
+  // The checkbox is required, so submit only fires once it is ticked.
+  consent.addEventListener('submit', (event) => {
+    event.preventDefault();
+    consent.hidden = true;
+    frame.hidden = false;
+    frame.setAttribute('src', pendingSrc);
+    frame.focus();
+  });
 
   const close = () => {
     if (dialog.open) dialog.close();

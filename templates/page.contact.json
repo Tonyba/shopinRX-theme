@@ -69,7 +69,8 @@
         "message_label": "Message",
         "message_placeholder": "Tell us what you need",
         "message_helper": "Character count: [count]",
-        "consent": "<p>I agree to the Terms & Conditions and the Privacy Policy. By submitting this form I consent to receive SMS messages, emails and calls from Chopin Wellness. Message frequency varies. Reply STOP to cancel. Msg and data rates may apply. Your information is never sold to third parties.</p>",
+        "consent": "<p>I agree to the <a href=\"/policies/terms-of-service\">Terms and Conditions</a> and the <a href=\"/policies/privacy-policy\">Privacy Policy</a>. By submitting this form I consent to receive emails and calls from Chopin Wellness. Your information is never sold to third parties.</p>",
+        "sms_consent": "<p>Optional: I agree to receive marketing text messages, such as offers and program news, from Chopin Wellness at the number provided, sent using automated technology. Consent is not a condition of any purchase. Message frequency varies. Message and data rates may apply. Reply STOP to opt out or HELP for help. See our <a href=\"/pages/text-message-terms\">Text Message Terms</a> and <a href=\"/policies/privacy-policy\">Privacy Policy</a>.</p>",
         "submit_label": "Send message",
         "note": "Chopin Wellness connects you with independent licensed providers. This form is not a request for medical advice."
       }

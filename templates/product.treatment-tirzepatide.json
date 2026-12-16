@@ -61,7 +61,7 @@
           "settings": {
             "heading": "Disclaimer",
             "source": "content",
-            "content": "<p>Compounded medication. Not FDA-approved. Prescribed only if an independent licensed clinician determines it's appropriate.</p>",
+            "content": "<p>Compounded medications are not FDA-approved. FDA does not review compounded drugs for safety, effectiveness or quality. Compounded medications are prepared by state-licensed US pharmacies when a licensed provider determines that one is appropriate for an individual patient. FDA-approved alternatives may be available; discuss your options with your provider. Prescriptions are issued only when a provider determines that treatment is appropriate after an individual evaluation, and are filled by licensed US pharmacies.</p>",
             "open": false
           }
         }
@@ -350,8 +350,7 @@
         "review_4",
         "review_5",
         "review_6"
-      ],
-      "disabled": true
+      ]
     },
     "related": {
       "type": "chopinrx-tx-related",
@@ -409,8 +408,15 @@
           "type": "question",
           "settings": {
             "question": "Are these medications FDA approved?",
-            "answer": "<p>Compounded medications are not FDA approved. They are prepared by licensed U.S. compounding pharmacies for an individual prescription.</p>",
+            "answer": "<p>Compounded medications are not FDA-approved. FDA does not review compounded drugs for safety, effectiveness or quality. Compounded medications are prepared by state-licensed US pharmacies when a licensed provider determines that one is appropriate for an individual patient. FDA-approved alternatives may be available; discuss your options with your provider.</p>",
             "open": false
+          }
+        },
+        "providers_q": {
+          "type": "question",
+          "settings": {
+            "question": "Who are the providers?",
+            "answer": "<p>Independent clinicians licensed in the state where you are located at the time of your visit. They are not employed by Chopin Wellness, and they alone decide whether treatment is right for you.</p>"
           }
         }
       },
@@ -419,7 +425,8 @@
         "question_2",
         "question_3",
         "question_4",
-        "question_5"
+        "question_5",
+        "providers_q"
       ]
     }
   },

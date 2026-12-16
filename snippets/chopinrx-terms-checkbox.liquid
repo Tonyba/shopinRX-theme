@@ -1,0 +1,53 @@
+{% doc %}
+  Required, unchecked Terms and Privacy Policy checkbox.
+
+  @param {string} [form] - Id of the form the checkbox belongs to, when it sits outside it.
+
+  @example
+  {% render 'chopinrx-terms-checkbox', form: 'cart-form' %}
+{% enddoc %}
+
+<label class="chx-terms">
+  {%- # data-skip-node-update keeps the tick when the cart re-renders. -%}
+  <input
+    class="chx-terms__input"
+    type="checkbox"
+    required
+    data-skip-node-update
+    {% if form %}
+      form="{{ form }}"
+    {% endif %}
+  >
+  <span>
+    I have read and agree to the
+    <a href="/policies/terms-of-service" target="_blank">Terms and Conditions<span class="visually-hidden"> (opens in a new tab)</span></a>
+    and the
+    <a href="/policies/privacy-policy" target="_blank">Privacy Policy<span class="visually-hidden"> (opens in a new tab)</span></a>.
+  </span>
+</label>
+
+{% stylesheet %}
+  .chx-terms {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    font-size: 14px;
+    line-height: 1.5;
+    text-align: start;
+    cursor: pointer;
+  }
+
+  .chx-terms .chx-terms__input {
+    flex: none;
+    width: 20px;
+    height: 20px;
+    margin: 0;
+    accent-color: #2864dc;
+    cursor: pointer;
+  }
+
+  .chx-terms a {
+    color: inherit;
+    text-decoration: underline;
+  }
+{% endstylesheet %}

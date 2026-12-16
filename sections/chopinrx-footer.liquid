@@ -60,7 +60,57 @@
     </div>
 
     <div class="chx-footer__columns">
-      {%- if contacts.size > 0 -%}
+      {%- for block in columns -%}
+        <div class="chx-footer__col" {{ block.shopify_attributes }}>
+          <h2 class="chx-subtitle chx-footer__col-title">{{ block.settings.title }}</h2>
+          {%- assign menu = linklists[block.settings.menu] -%}
+          {%- if menu.links.size > 0 -%}
+            <ul class="chx-footer__links" role="list">
+              {%- for link in menu.links -%}
+                {%- # A menu item pointing at a draft product renders as "#"; leave it out instead of showing a dead link. -%}
+                {%- if link.url == '#' or link.url == blank -%}{%- continue -%}{%- endif -%}
+                <li>
+                  <a class="chx-footer__link" href="{{ link.url }}">{{ link.title }}</a>
+                </li>
+              {%- endfor -%}
+            </ul>
+          {%- endif -%}
+        </div>
+      {%- endfor -%}
+    </div>
+
+    {%- assign legal_groups = 'legal,provider' | split: ',' -%}
+    <div class="chx-footer__legal">
+      {%- for group in legal_groups -%}
+        {%- liquid
+          assign group_title = section.settings.legal_title
+          if group == 'provider'
+            assign group_title = section.settings.provider_title
+          endif
+        -%}
+        <div class="chx-footer__col">
+          <h2 class="chx-subtitle chx-footer__col-title">{{ group_title }}</h2>
+          <ul class="chx-footer__links" role="list">
+            {%- for block in legal_links -%}
+              {%- assign block_group = block.settings.group | default: 'legal' -%}
+              {%- if block_group != group -%}{%- continue -%}{%- endif -%}
+              <li {{ block.shopify_attributes }}>
+                <a
+                  class="chx-footer__link"
+                  href="{{ block.settings.url | default: '#' }}"
+                  {% if block.settings.opens_cookie_settings %}
+                    data-chx-cookie-settings
+                  {% endif %}
+                >
+                  {{- block.settings.label -}}
+                </a>
+              </li>
+            {%- endfor -%}
+          </ul>
+        </div>
+      {%- endfor -%}
+
+      {%- if contacts.size > 0 or section.settings.address != blank -%}
         <div class="chx-footer__col">
           <h2 class="chx-subtitle chx-footer__col-title">{{ section.settings.contact_title }}</h2>
           <ul class="chx-footer__contacts" role="list">
@@ -90,60 +140,35 @@
                 </span>
               </li>
             {%- endfor -%}
+            {%- if section.settings.address != blank -%}
+              <li class="chx-footer__contact">
+                <address class="chx-footer__address">{{ section.settings.address }}</address>
+              </li>
+            {%- endif -%}
           </ul>
         </div>
       {%- endif -%}
-
-      {%- for block in columns -%}
-        <div class="chx-footer__col" {{ block.shopify_attributes }}>
-          <h2 class="chx-subtitle chx-footer__col-title">{{ block.settings.title }}</h2>
-          {%- assign menu = linklists[block.settings.menu] -%}
-          {%- if menu.links.size > 0 -%}
-            <ul class="chx-footer__links" role="list">
-              {%- for link in menu.links -%}
-                {%- # A menu item pointing at a draft product renders as "#"; leave it out instead of showing a dead link. -%}
-                {%- if link.url == '#' or link.url == blank -%}{%- continue -%}{%- endif -%}
-                <li>
-                  <a class="chx-footer__link" href="{{ link.url }}">{{ link.title }}</a>
-                </li>
-              {%- endfor -%}
-            </ul>
-          {%- endif -%}
-        </div>
-      {%- endfor -%}
     </div>
 
-    <div class="chx-footer__legal">
-      {%- if legal_links.size > 0 -%}
-        <ul class="chx-footer__legal-links" role="list">
-          {%- for block in legal_links -%}
+    {%- if seal_count > 0 -%}
+      <ul class="chx-footer__seals" role="list">
+        {%- for block in seals -%}
+          {%- if block.settings.image != blank -%}
             <li {{ block.shopify_attributes }}>
-              <a class="chx-footer__legal-link" href="{{ block.settings.url | default: '#' }}">
-                {{- block.settings.label -}}
-              </a>
+              <img
+                src="{{ block.settings.image | image_url: width: 200 }}"
+                width="{{ block.settings.image.width }}"
+                height="{{ block.settings.image.height }}"
+                alt="{{ block.settings.image.alt | escape }}"
+                loading="lazy"
+              >
             </li>
-          {%- endfor -%}
-        </ul>
-      {%- endif -%}
+          {%- endif -%}
+        {%- endfor -%}
+      </ul>
+    {%- endif -%}
 
-      {%- if seal_count > 0 -%}
-        <ul class="chx-footer__seals" role="list">
-          {%- for block in seals -%}
-            {%- if block.settings.image != blank -%}
-              <li {{ block.shopify_attributes }}>
-                <img
-                  src="{{ block.settings.image | image_url: width: 200 }}"
-                  width="{{ block.settings.image.width }}"
-                  height="{{ block.settings.image.height }}"
-                  alt="{{ block.settings.image.alt | escape }}"
-                  loading="lazy"
-                >
-              </li>
-            {%- endif -%}
-          {%- endfor -%}
-        </ul>
-      {%- endif -%}
-    </div>
+    {% render 'chopinrx-disclosure', show: 'service,licensure,mydose,emergency', on_dark: true, class: 'chx-footer__disclosure' %}
 
     {%- if section.settings.wordmark != blank -%}
       <p class="chx-footer__wordmark" aria-hidden="true">{{ section.settings.wordmark }}</p>
@@ -155,6 +180,16 @@
     {%- endif -%}
   </div>
 </div>
+
+<script type="module">
+  // Reopens Shopify's cookie banner. Where the banner is off, the link keeps its
+  // href, which is the privacy choices page.
+  document.querySelector('[data-chx-cookie-settings]')?.addEventListener('click', (event) => {
+    if (typeof window.privacyBanner?.showPreferences !== 'function') return;
+    event.preventDefault();
+    window.privacyBanner.showPreferences();
+  });
+</script>
 
 {% stylesheet %}
   .chx-footer {
@@ -239,7 +274,7 @@
   /* ── Columns ────────────────────────────────── */
   .chx-footer__columns {
     display: grid;
-    grid-template-columns: repeat(4, 1fr);
+    grid-template-columns: repeat(3, 1fr);
     gap: var(--space-8);
     margin-block-start: var(--space-16);
     padding-block-start: var(--space-16);
@@ -332,62 +367,36 @@
 
   /* ── Legal bar ──────────────────────────────── */
   .chx-footer__legal {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
     gap: var(--space-8);
     margin-block-start: var(--space-16);
-    padding-block: var(--space-10);
+    padding-block: var(--space-16);
     border-block: var(--border-w) solid var(--alpha-paper-16);
   }
 
-  .chx-footer__legal-links {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: 16px;
-    margin: 0;
-    padding: 0;
-    list-style: none;
-  }
-
-  .chx-footer__legal-links li {
-    display: flex;
-    align-items: center;
-    gap: 16px;
-  }
-
-  .chx-footer__legal-links li + li::before {
-    content: '';
-    display: block;
-    width: 1px;
-    height: 18px;
-    background-color: var(--alpha-paper-16);
-  }
-
-  .chx-footer__legal-link {
+  .chx-footer__address {
     font-family: var(--font-ui);
-    font-size: var(--font-size-body-small);
-    font-weight: 400;
-    line-height: 1.43;
+    font-size: var(--font-size-body-large);
+    font-style: normal;
+    line-height: 1.55;
     letter-spacing: -0.005em;
     color: var(--text-on-dark);
-    text-decoration: none;
   }
 
-  .chx-footer__legal-link:hover {
-    color: var(--text-accent);
-    text-decoration: none;
+  .chx-footer .chx-footer__disclosure {
+    gap: var(--space-4);
+    margin-block-start: var(--space-10);
+    font-size: var(--font-size-body);
   }
 
   .chx-footer__seals {
     display: flex;
     align-items: center;
     gap: var(--space-10);
-    margin: 0;
+    margin: var(--space-10) 0 0;
     padding: 0;
     list-style: none;
-    flex-shrink: 0;
   }
 
   .chx-footer__seals img {
@@ -447,10 +456,10 @@
     }
 
     .chx-footer__legal {
+      grid-template-columns: repeat(2, 1fr);
+      gap: var(--space-10) var(--space-8);
       margin-block-start: var(--space-10);
-      flex-direction: column;
-      align-items: flex-start;
-      gap: var(--space-6);
+      padding-block: var(--space-10);
     }
   }
 
@@ -488,26 +497,15 @@
     }
 
     .chx-footer__legal {
+      grid-template-columns: minmax(0, 1fr);
+      justify-items: center;
+      gap: var(--space-8);
       margin-block-start: 60px;
-      align-items: center;
-      gap: var(--space-5);
+      padding-block: 60px;
     }
 
-    .chx-footer__legal-links {
-      flex-direction: column;
-      align-items: center;
-      gap: 16px;
-    }
-
-    /* The separator between links turns from a rule beside them to one above. */
-    .chx-footer__legal-links li {
-      flex-direction: column;
-      gap: 16px;
-    }
-
-    .chx-footer__legal-links li + li::before {
-      width: 18px;
-      height: 1px;
+    .chx-footer__seals {
+      justify-content: center;
     }
 
     .chx-footer__seals img {
@@ -557,7 +555,24 @@
       "type": "text",
       "id": "contact_title",
       "label": "Contact column title",
-      "default": "Have a question?"
+      "default": "Contact"
+    },
+    {
+      "type": "text",
+      "id": "address",
+      "label": "Postal address"
+    },
+    {
+      "type": "text",
+      "id": "legal_title",
+      "label": "Legal column title",
+      "default": "Legal"
+    },
+    {
+      "type": "text",
+      "id": "provider_title",
+      "label": "Provider column title",
+      "default": "Provider and platform documents"
     },
     {
       "type": "text",
@@ -570,7 +585,7 @@
       "id": "copyright",
       "label": "Copyright",
       "info": "[year] is replaced with the current year.",
-      "default": "Copyright ©[year] Chopin Wellness. All rights reserved."
+      "default": "© [year] Chopin Wellness LLC."
     }
   ],
   "blocks": [
@@ -659,6 +674,23 @@
           "type": "url",
           "id": "url",
           "label": "Link"
+        },
+        {
+          "type": "select",
+          "id": "group",
+          "label": "Column",
+          "options": [
+            { "value": "legal", "label": "Legal" },
+            { "value": "provider", "label": "Provider and platform documents" }
+          ],
+          "default": "legal"
+        },
+        {
+          "type": "checkbox",
+          "id": "opens_cookie_settings",
+          "label": "Reopen the cookie banner",
+          "info": "Falls back to the link when the banner is off.",
+          "default": false
         }
       ]
     },

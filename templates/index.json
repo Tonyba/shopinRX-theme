@@ -270,7 +270,7 @@
         "cta_label": "See All Products",
         "cta_url": "shopify://collections/treatment",
         "disclaimer": "Disclaimer: Images are for illustrative purposes only and may not represent the actual products, packaging, formulations, or treatments provided. Product appearance and packaging may vary. All treatments are subject to medical evaluation, eligibility, and availability.",
-        "compliance_note": "Compounded medications are not FDA-approved. Prescriptions are issued only after an online consultation with an independent licensed provider. Medications are dispensed by state-licensed pharmacies."
+        "compliance_note": "Compounded medications are not FDA-approved. FDA does not review compounded drugs for safety, effectiveness or quality. Compounded medications are prepared by state-licensed US pharmacies when a licensed provider determines that one is appropriate for an individual patient. FDA-approved alternatives may be available; discuss your options with your provider. Prescriptions are issued only when a provider determines that treatment is appropriate after an individual evaluation, and are filled by licensed US pharmacies."
       }
     },
     "reviews": {
@@ -452,7 +452,7 @@
         "media_position": "right",
         "eyebrow": "Quality & Standards",
         "heading": "Quality you can <em>trust</em>. Standards you can <em>count on</em>.",
-        "note": "Compounded medications are not FDA-approved. Prescriptions are issued only after an online consultation with an independent licensed provider. Medications are dispensed by state-licensed pharmacies."
+        "note": "Compounded medications are not FDA-approved. FDA does not review compounded drugs for safety, effectiveness or quality. Compounded medications are prepared by state-licensed US pharmacies when a licensed provider determines that one is appropriate for an individual patient. FDA-approved alternatives may be available; discuss your options with your provider. Prescriptions are issued only when a provider determines that treatment is appropriate after an individual evaluation, and are filled by licensed US pharmacies."
       }
     },
     "how_it_works": {
@@ -542,6 +542,13 @@
             "answer": "<p>It depends on the treatment, your medical history, and the clinician’s judgment. Some options may require laboratory testing before treatment begins or during follow-up.</p>",
             "open": false
           }
+        },
+        "providers_q": {
+          "type": "question",
+          "settings": {
+            "question": "Who are the providers?",
+            "answer": "<p>Independent clinicians licensed in the state where you are located at the time of your visit. They are not employed by Chopin Wellness, and they alone decide whether treatment is right for you.</p>"
+          }
         }
       },
       "block_order": [
@@ -549,7 +556,8 @@
         "question_2",
         "question_3",
         "question_4",
-        "question_5"
+        "question_5",
+        "providers_q"
       ],
       "settings": {
         "eyebrow": "Have questions?",

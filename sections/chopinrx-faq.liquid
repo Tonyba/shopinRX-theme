@@ -45,6 +45,9 @@
             <span>{{ section.settings.cta_label }}</span>
             <span class="chx-btn__icon" aria-hidden="true">{{ arrow_icon }}</span>
           </a>
+          {%- if section.settings.cta_to_intake and product -%}
+            {% render 'chopinrx-disclosure', show: 'prescription,licensure' %}
+          {%- endif -%}
         {%- endif -%}
       </div>
 

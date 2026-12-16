@@ -81,6 +81,7 @@
         <div class="chx-txcompare__footer">
           {%- if section.settings.cta_label != blank and intake_url != blank -%}
             <a class="chx-txbtn" href="{{ intake_url }}">{{ section.settings.cta_label }}</a>
+            {% render 'chopinrx-disclosure', show: 'prescription,licensure' %}
           {%- endif -%}
           {%- if section.settings.note != blank -%}
             <p class="chx-txcompare__note">{{ section.settings.note }}</p>

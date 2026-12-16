@@ -1020,6 +1020,13 @@
             "question": "Do I need insurance?",
             "answer": "<p>No. Simple monthly pricing with no insurance required.</p>"
           }
+        },
+        "providers_q": {
+          "type": "question",
+          "settings": {
+            "question": "Who are the providers?",
+            "answer": "<p>Independent clinicians licensed in the state where you are located at the time of your visit. They are not employed by Chopin Wellness, and they alone decide whether treatment is right for you.</p>"
+          }
         }
       },
       "block_order": [
@@ -1029,7 +1036,8 @@
         "question_04",
         "question_05",
         "question_06",
-        "question_07"
+        "question_07",
+        "providers_q"
       ],
       "settings": {
         "eyebrow": "FAQ",

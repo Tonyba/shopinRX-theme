@@ -27,7 +27,7 @@
           "type": "contact",
           "settings": {
             "label": "hello@chopinwellness.com",
-            "text": "We aim to reply in 24 hours",
+            "text": "",
             "url": "mailto:hello@chopinwellness.com"
           }
         },
@@ -80,38 +80,74 @@
         "legal_1": {
           "type": "legal",
           "settings": {
-            "label": "Privacy Policy",
-            "url": "shopify://policies/privacy-policy"
+            "label": "Terms and Conditions",
+            "url": "shopify://policies/terms-of-service",
+            "group": "legal"
           }
         },
         "legal_2": {
           "type": "legal",
           "settings": {
-            "label": "Terms & Conditions",
-            "url": "shopify://policies/terms-of-service"
+            "label": "Privacy Policy",
+            "url": "shopify://policies/privacy-policy",
+            "group": "legal"
           }
         },
         "legal_3": {
           "type": "legal",
-          "disabled": true,
           "settings": {
-            "label": "Terms of Sale",
-            "url": ""
+            "label": "Consumer Health Data Privacy Policy",
+            "url": "shopify://pages/consumer-health-data-privacy-policy",
+            "group": "legal"
           }
         },
         "legal_4": {
           "type": "legal",
-          "disabled": true,
           "settings": {
-            "label": "Complaints",
-            "url": ""
+            "label": "Cookie Settings",
+            "url": "shopify://pages/data-sharing-opt-out",
+            "group": "legal",
+            "opens_cookie_settings": true
           }
         },
         "legal_5": {
           "type": "legal",
           "settings": {
-            "label": "Manage Cookies",
-            "url": "shopify://pages/data-sharing-opt-out"
+            "label": "Refund and Cancellation Policy",
+            "url": "shopify://policies/refund-policy",
+            "group": "legal"
+          }
+        },
+        "legal_6": {
+          "type": "legal",
+          "settings": {
+            "label": "Text Message Terms",
+            "url": "shopify://pages/text-message-terms",
+            "group": "legal"
+          }
+        },
+        "legal_7": {
+          "type": "legal",
+          "settings": {
+            "label": "Accessibility Statement",
+            "url": "shopify://pages/accessibility-statement",
+            "group": "legal"
+          }
+        },
+        "legal_8": {
+          "type": "legal",
+          "settings": {
+            "label": "Notice of Privacy Practices",
+            "url": "https://health.mydose.ai/privacy-policy",
+            "group": "provider"
+          }
+        },
+        "legal_9": {
+          "type": "legal",
+          "settings": {
+            "label": "Patient Platform Terms of Service",
+            "url": "https://health.mydose.ai/terms-of-service",
+            "group": "provider"
           }
         }
       },
@@ -128,16 +164,23 @@
         "legal_2",
         "legal_3",
         "legal_4",
-        "legal_5"
+        "legal_5",
+        "legal_6",
+        "legal_7",
+        "legal_8",
+        "legal_9"
       ],
       "settings": {
         "heading": "Ready to Take <em>Control</em> of Your Health?",
         "cta_label": "Explore treatments",
         "cta_url": "shopify://collections/treatment",
         "follow_label": "Follow Us",
-        "contact_title": "Have a Question?",
+        "contact_title": "Contact",
         "wordmark": "Chopin Wellness",
-        "copyright": "Copyright ©[year] Chopin Wellness. All rights reserved."
+        "copyright": "© [year] Chopin Wellness LLC.",
+        "address": "Chopin Wellness LLC, 8 The Green, #26946, Dover, DE 19901",
+        "legal_title": "Legal",
+        "provider_title": "Provider and platform documents"
       }
     },
     "quiz": {
@@ -773,7 +816,7 @@
         "q5_options": "As little as possible\nWeekly is fine\nWhatever works best",
         "q5_points": "-1,0,1",
         "q6_heading": "What monthly budget feels right?",
-        "q6_text": "Starting prices range from about $99 to $349 a month.",
+        "q6_text": "Starting prices range from about $89 to $429 a month.",
         "q6_options": "Under $150\n$150 to $300\n$300+\nShow me everything",
         "q6_points": "-1,0,1,0",
         "q7_heading": "Anything else you'd like help with?",

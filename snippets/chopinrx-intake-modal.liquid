@@ -5,6 +5,9 @@
   intake.chopinwellness.com/signin opens here too. Centred panel on desktop and tablet, full screen
   on mobile. Rendered once in layout/theme.liquid.
 
+  An intake first shows a consent step: the form only loads once the visitor
+  ticks the unchecked Terms and Privacy Policy box. Login skips it.
+
   @example
   {% render 'chopinrx-intake-modal' %}
 {% enddoc %}
@@ -23,6 +26,15 @@
     </button>
   </div>
   <div class="chx-intake__body">
+    <form class="chx-intake__consent" data-chx-intake-consent hidden>
+      <div class="chx-intake__consent-inner">
+        <h2 class="chx-h4">Before you continue</h2>
+        {% render 'chopinrx-disclosure', show: 'prescription,licensure,compounded' %}
+        <p class="chx-intake__charge">This charge will appear on your statement as MyDose AI.</p>
+        {% render 'chopinrx-terms-checkbox' %}
+        <button type="submit" class="chx-btn chx-btn--accent">Continue to intake</button>
+      </div>
+    </form>
     <p class="chx-intake__loading" aria-hidden="true">Loading…</p>
     <iframe
       class="chx-intake__frame"
@@ -145,6 +157,36 @@
     position: relative;
     flex: 1 1 auto;
     min-height: 0;
+  }
+
+  .chx-intake__consent {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    overflow-y: auto;
+    padding: var(--space-10) var(--space-6);
+    background-color: var(--surface-page);
+  }
+
+  .chx-intake__consent[hidden] {
+    display: none;
+  }
+
+  .chx-intake__consent-inner {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-6);
+    max-width: 600px;
+    margin-inline: auto;
+  }
+
+  .chx-intake .chx-intake__charge {
+    margin: 0;
+    font-family: var(--font-ui);
+    font-size: var(--font-size-body);
+    font-weight: 600;
+    line-height: 1.5;
+    color: var(--text-heading);
   }
 
   .chx-intake__loading {

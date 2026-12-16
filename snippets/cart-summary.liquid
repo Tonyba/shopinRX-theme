@@ -258,6 +258,9 @@
 </div>
 
 <div class="cart__ctas">
+  {%- if cart != empty -%}
+    {% render 'chopinrx-terms-checkbox', form: 'cart-form' %}
+  {%- endif -%}
   <button
     type="submit"
     id="checkout"

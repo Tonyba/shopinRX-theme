@@ -197,6 +197,8 @@
     {%- if section.settings.disclaimer != blank -%}
       <p class="chx-disclaimer">{{ section.settings.disclaimer | escape }}</p>
     {%- endif -%}
+
+    {% render 'chopinrx-disclosure', show: 'prescription,compounded', class: 'chx-disclosure--section' %}
   </div>
 </div>
 

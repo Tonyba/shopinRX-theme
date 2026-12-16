@@ -71,6 +71,9 @@
           <span class="chx-btn__icon" aria-hidden="true">{{ arrow_icon }}</span>
         </a>
       </div>
+      {%- if section.settings.cta_to_intake and product -%}
+        {% render 'chopinrx-disclosure', show: 'prescription,licensure', on_dark: true, class: 'chx-ctabanner__disclosure' %}
+      {%- endif -%}
     {%- endif -%}
   </div>
 </div>
@@ -98,6 +101,12 @@
        the on-dark colours are set once here and inherited. */
     --chx-heading-color: var(--text-on-dark);
     --chx-body-color: var(--text-on-dark);
+  }
+
+  .chx-ctabanner .chx-ctabanner__disclosure {
+    position: relative;
+    max-width: 720px;
+    text-align: center;
   }
 
   .chx-ctabanner__media {

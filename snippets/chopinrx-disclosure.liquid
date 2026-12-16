@@ -1,0 +1,64 @@
+{% doc %}
+  Single source for the site's legal disclosures. The MyDose paragraph is
+  contractual and must stay word for word; do not paraphrase any of these.
+
+  @param {string} show - Comma-separated keys, in display order: service, licensure, mydose, emergency, prescription, compounded.
+  @param {string} [class] - Extra class for the wrapper.
+  @param {boolean} [on_dark] - Uses the on-dark text colour.
+
+  @example
+  {% render 'chopinrx-disclosure', show: 'prescription,licensure,compounded' %}
+{% enddoc %}
+
+{%- assign keys = show | split: ',' -%}
+<div class="chx-disclosure{% if on_dark %} chx-disclosure--on-dark{% endif %}{% if class %} {{ class }}{% endif %}">
+  {%- for key in keys -%}
+    {%- case key -%}
+      {%- when 'service' -%}
+        <p>Chopin Wellness does not provide medical care, prescribe, or dispense medication. Chopin Wellness connects you with telehealth services delivered by independent licensed clinicians and does not decide whether you are eligible for treatment or what is prescribed.</p>
+      {%- when 'licensure' -%}
+        <p>Care is provided by clinicians licensed in the state where you are located at the time of your visit. For your provider's licensure details, contact your provider through the patient portal.</p>
+      {%- when 'mydose' -%}
+        <p>MyDose is a technology platform. It does not provide medical care, prescribe or dispense medication. All medical services are provided by independently licensed US healthcare providers. Prescriptions are issued only when a provider determines that treatment is appropriate after an individual evaluation, and are filled by licensed US pharmacies.</p>
+      {%- when 'emergency' -%}
+        <p>Not for emergencies. If you have a medical emergency, call 911.</p>
+      {%- when 'prescription' -%}
+        <p>Prescriptions are issued only when a provider determines that treatment is appropriate after an individual evaluation, and are filled by licensed US pharmacies.</p>
+      {%- when 'compounded' -%}
+        <p>Compounded medications are not FDA-approved. FDA does not review compounded drugs for safety, effectiveness or quality. Compounded medications are prepared by state-licensed US pharmacies when a licensed provider determines that one is appropriate for an individual patient. FDA-approved alternatives may be available; discuss your options with your provider.</p>
+    {%- endcase -%}
+  {%- endfor -%}
+</div>
+
+{% stylesheet %}
+  .chx-disclosure {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-2);
+    font-family: var(--font-ui);
+    font-size: var(--font-size-body-small);
+    font-weight: 400;
+    line-height: 1.5;
+    letter-spacing: -0.005em;
+    text-align: start;
+    color: var(--text-body);
+  }
+
+  .chx-disclosure p {
+    margin: 0;
+    color: inherit;
+    font: inherit;
+  }
+
+  .chx-disclosure--on-dark {
+    color: var(--text-on-dark);
+  }
+
+  /* Under a grid of cards: one block for every button above it. */
+  .chx-disclosure--section {
+    /* Some sections reorder their children on mobile; this always stays last. */
+    order: 99;
+    max-width: 960px;
+    margin-block-start: var(--space-8);
+  }
+{% endstylesheet %}

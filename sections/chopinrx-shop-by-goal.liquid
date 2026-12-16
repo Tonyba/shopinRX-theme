@@ -110,6 +110,8 @@
     {%- if section.settings.footnote != blank -%}
       <p class="chx-goals__footnote">{{ section.settings.footnote }}</p>
     {%- endif -%}
+
+    {% render 'chopinrx-disclosure', show: 'prescription,licensure,compounded', class: 'chx-disclosure--section' %}
   </div>
 </section>
 

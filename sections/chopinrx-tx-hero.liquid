@@ -84,6 +84,13 @@
             </s>
           {%- endif -%}
         </a>
+        {%- liquid
+          assign disclosures = 'prescription,licensure,compounded'
+          if product.tags contains 'branded' or product.handle == 'orforglipron'
+            assign disclosures = 'prescription,licensure'
+          endif
+        -%}
+        {% render 'chopinrx-disclosure', show: disclosures %}
       {%- endif -%}
 
       {%- assign course = product.metafields.custom.course_length.value -%}

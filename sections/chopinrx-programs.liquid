@@ -141,6 +141,8 @@
         <li class="chx-programs__empty">{{ 'content.no_products_found' | t }}</li>
       {%- endfor -%}
     </ul>
+
+    {% render 'chopinrx-disclosure', show: 'prescription,licensure,compounded', class: 'chx-disclosure--section' %}
   </div>
 </div>
 

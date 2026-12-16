@@ -221,6 +221,19 @@
         </div>
       {%- endif -%}
 
+      {%- if section.settings.sms_consent != blank -%}
+        <div class="chx-form__consent">
+          <input
+            class="chx-checkbox"
+            id="{{ form_id }}-sms"
+            type="checkbox"
+            name="contact[Marketing texts]"
+            value="Yes, opted in"
+          >
+          <label class="chx-form__consent-text" for="{{ form_id }}-sms">{{ section.settings.sms_consent }}</label>
+        </div>
+      {%- endif -%}
+
       <div class="chx-form__actions">
         <button class="chx-btn chx-btn--primary chx-form__submit" type="submit">
           <span>{{ section.settings.submit_label }}</span>
@@ -574,7 +587,7 @@
     width: 20px;
     height: 20px;
     margin: 0;
-    border: var(--border-w) solid var(--border-strong);
+    border: var(--border-w) solid var(--text-muted);
     border-radius: 6px;
     background-color: var(--surface-card);
     appearance: none;
@@ -865,7 +878,13 @@
       "type": "richtext",
       "id": "consent",
       "label": "Consent",
-      "default": "<p>I agree to the Terms & Conditions and the Privacy Policy. By submitting this form I consent to receive SMS messages, emails and calls from Chopin Wellness. Message frequency varies. Reply STOP to cancel. Msg and data rates may apply. Your information is never sold to third parties.</p>"
+      "default": "<p>I agree to the Terms and Conditions and the Privacy Policy. By submitting this form I consent to receive emails and calls from Chopin Wellness. Your information is never sold to third parties.</p>"
+    },
+    {
+      "type": "richtext",
+      "id": "sms_consent",
+      "label": "Marketing texts consent",
+      "info": "Optional checkbox, always separate from the one above."
     },
     {
       "type": "text",
