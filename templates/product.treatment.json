@@ -12,12 +12,6 @@
     "hero": {
       "type": "chopinrx-tx-hero",
       "blocks": {
-        "badge_1": {
-          "type": "badge",
-          "settings": {
-            "text": "Third-party lab tested"
-          }
-        },
         "detail_1": {
           "type": "detail",
           "settings": {
@@ -29,7 +23,6 @@
         }
       },
       "block_order": [
-        "badge_1",
         "detail_1"
       ],
       "settings": {

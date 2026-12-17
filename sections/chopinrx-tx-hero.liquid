@@ -155,8 +155,10 @@
   </div>
 </div>
 
+{%- # The vendor is left out: the pharmacy makes the medication, not Chopin Wellness. -%}
+{%- capture brand_json -%}"brand":{"@type":"Brand","name":{{ product.vendor | json }}},{%- endcapture -%}
 <script type="application/ld+json">
-  {{ product | structured_data }}
+  {{ product | structured_data | remove: brand_json }}
 </script>
 
 {% stylesheet %}
@@ -396,7 +398,7 @@
           "type": "text",
           "id": "text",
           "label": "Text",
-          "default": "Third-party lab tested"
+          "default": "Licensed U.S. clinicians"
         }
       ]
     },

@@ -12,22 +12,10 @@
     "hero": {
       "type": "chopinrx-hero",
       "blocks": {
-        "feature_1": {
-          "type": "feature",
-          "settings": {
-            "text": "Premium quality products at reasonable rates"
-          }
-        },
         "feature_TFVM6N": {
           "type": "feature",
           "settings": {
             "text": "Prepared by state-licensed U.S. pharmacies when prescribed"
-          }
-        },
-        "feature_69m9LP": {
-          "type": "feature",
-          "settings": {
-            "text": "Personalize your monthly order"
           }
         },
         "feature_d7mLmg": {
@@ -44,9 +32,7 @@
         }
       },
       "block_order": [
-        "feature_1",
         "feature_TFVM6N",
-        "feature_69m9LP",
         "feature_d7mLmg",
         "feature_3"
       ],
@@ -59,7 +45,7 @@
         "image": "shopify://shop_images/Chopin_RX_-_Sunlit_Luxury_Patio_Couple_Heathly_Lifestyle_Enhancement.webp",
         "eyebrow": "Chopin Wellness",
         "title_line_1": "Lifestyle Enhancement",
-        "title_line_2": "Fast & Easy",
+        "title_line_2": "",
         "body": "<h4>Personalized treatments for weight loss, hormone health, energy, performance, recovery, and overall wellness. All in one convenient online experience.</h4>",
         "primary_label": "Explore Programs",
         "primary_url": "shopify://collections/program",
@@ -96,7 +82,7 @@
           "type": "feature",
           "settings": {
             "title": "Confidential Care",
-            "text": "Your data is always protected."
+            "text": "Your information is handled with confidentiality, care, and discretion."
           }
         },
         "feature_4": {
@@ -270,7 +256,10 @@
         "cta_label": "See All Products",
         "cta_url": "shopify://collections/treatment",
         "disclaimer": "Disclaimer: Images are for illustrative purposes only and may not represent the actual products, packaging, formulations, or treatments provided. Product appearance and packaging may vary. All treatments are subject to medical evaluation, eligibility, and availability.",
-        "compliance_note": "Compounded medications are not FDA-approved. FDA does not review compounded drugs for safety, effectiveness or quality. Compounded medications are prepared by state-licensed US pharmacies when a licensed provider determines that one is appropriate for an individual patient. FDA-approved alternatives may be available; discuss your options with your provider. Prescriptions are issued only when a provider determines that treatment is appropriate after an individual evaluation, and are filled by licensed US pharmacies."
+        "compliance_note": "Compounded medications are not FDA-approved. FDA does not review compounded drugs for safety, effectiveness or quality. Compounded medications are prepared by state-licensed US pharmacies when a licensed provider determines that one is appropriate for an individual patient. FDA-approved alternatives may be available; discuss your options with your provider. Prescriptions are issued only when a provider determines that treatment is appropriate after an individual evaluation, and are filled by licensed US pharmacies.",
+        "hidden_products": [
+          "orforglipron"
+        ]
       }
     },
     "reviews": {
@@ -416,7 +405,7 @@
           "type": "test",
           "settings": {
             "title": "Trusted U.S. Medical & Pharmacy Partners",
-            "text": "Treatments are prescribed by licensed U.S. clinicians, when medically appropriate, and supplied through 503A compounding pharmacy and 503B facility partners."
+            "text": "Treatments are prescribed by licensed U.S. clinicians, when medically appropriate, and supplied through compounding pharmacy partners."
           }
         },
         "test_1": {
@@ -515,7 +504,7 @@
           "type": "question",
           "settings": {
             "question": "Does Chopin Wellness provide medical care or prescribe medication?",
-            "answer": "<p>No. Chopin Wellness is a technology and lead-generation platform that helps connect consumers with independent, licensed medical providers. Those providers, not Chopin Wellness, evaluate patients, make prescribing decisions, and direct medical care.</p>",
+            "answer": "<p>No. Chopin Wellness is a wellness brand that helps connect consumers with independent, licensed medical providers. Those providers, not Chopin Wellness, evaluate patients, make prescribing decisions, and direct medical care.</p>",
             "open": false
           }
         },

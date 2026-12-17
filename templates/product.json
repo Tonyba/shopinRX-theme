@@ -81,7 +81,7 @@
           "type": "feature",
           "settings": {
             "title": "Confidential Care",
-            "text": "Your data is always protected"
+            "text": "Your information is handled with confidentiality, care, and discretion"
           }
         },
         "feature_4": {
@@ -252,7 +252,7 @@
           "type": "test",
           "settings": {
             "title": "Trusted U.S. Medical & Pharmacy Partners",
-            "text": "Treatments are prescribed by licensed U.S. clinicians, when medically appropriate, and supplied through 503A compounding pharmacy and 503B facility partners."
+            "text": "Treatments are prescribed by licensed U.S. clinicians, when medically appropriate, and supplied through compounding pharmacy partners."
           }
         },
         "test_2": {
@@ -371,12 +371,6 @@
     "pricing": {
       "type": "chopinrx-product-pricing",
       "blocks": {
-        "feature_1": {
-          "type": "feature",
-          "settings": {
-            "text": "High potency, third-party lab tested"
-          }
-        },
         "feature_2": {
           "type": "feature",
           "settings": {
@@ -391,7 +385,6 @@
         }
       },
       "block_order": [
-        "feature_1",
         "feature_2",
         "feature_3"
       ],
@@ -494,7 +487,10 @@
         "placeholder_label": "Vial · placeholder",
         "card_cta_label": "Explore",
         "cta_label": "See All Programs",
-        "cta_url": "shopify://collections/program"
+        "cta_url": "shopify://collections/program",
+        "hidden_products": [
+          "orforglipron"
+        ]
       }
     },
     "cta": {

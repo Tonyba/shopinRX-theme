@@ -45,6 +45,7 @@
       {%- endfor -%}
     </div>
 
+    {%- assign hidden_handles = section.settings.hidden_products | map: 'handle' -%}
     <div class="chx-menu__groups">
       {%- for block in section.blocks -%}
         {%- liquid
@@ -53,7 +54,14 @@
             continue
           endif
           assign label = block.settings.label | default: collection_ref.title
-          assign count_text = section.settings.count_label | replace: '[count]', collection_ref.products_count
+          assign visible_count = collection_ref.products_count
+          for hidden in section.settings.hidden_products
+            assign hidden_collections = hidden.collections | map: 'handle'
+            if hidden_collections contains collection_ref.handle
+              assign visible_count = visible_count | minus: 1
+            endif
+          endfor
+          assign count_text = section.settings.count_label | replace: '[count]', visible_count
         -%}
         <div class="chx-menu__group" data-chx-menu-group="{{ block.id }}" {{ block.shopify_attributes }}>
           <div class="chx-menu__group-head">
@@ -63,6 +71,7 @@
           </div>
           <ul class="chx-menu__rows" role="list">
             {%- for item in collection_ref.products limit: 50 -%}
+              {%- if hidden_handles contains item.handle -%}{%- continue -%}{%- endif -%}
               {%- liquid
                 assign subtitle = item.metafields.custom.subtitle.value
                 assign actives = item.metafields.custom.ingredients.value | join: ' '
@@ -594,6 +603,12 @@
   "tag": "div",
   "class": "chopinrx-menu-section",
   "settings": [
+    {
+      "type": "product_list",
+      "id": "hidden_products",
+      "label": "Hidden products",
+      "info": "Products to leave out of every group."
+    },
     {
       "type": "text",
       "id": "anchor",

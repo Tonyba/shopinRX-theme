@@ -165,7 +165,6 @@
         "products_count": 3,
         "products": [
           "vitality-stack",
-          "orforglipron",
           "recomp-stack",
           "metabolic-reset",
           "glow-blend",
@@ -190,7 +189,7 @@
           "type": "goal",
           "settings": {
             "title": "Lose weight",
-            "subtitle": "GLP-1 and needle-free options"
+            "subtitle": "GLP-1 options"
           }
         },
         "pick_w1": {
@@ -212,17 +211,6 @@
             "name": "",
             "subtitle": "",
             "form": "Weekly injection",
-            "variant_form": ""
-          }
-        },
-        "pick_w3": {
-          "type": "pick",
-          "settings": {
-            "label": "Also consider",
-            "product": "orforglipron",
-            "name": "",
-            "subtitle": "",
-            "form": "Daily pill",
             "variant_form": ""
           }
         },
@@ -523,7 +511,6 @@
         "goal_05",
         "pick_w1",
         "pick_w2",
-        "pick_w3",
         "goal_09",
         "pick_10",
         "pick_11",
@@ -620,18 +607,6 @@
               "tirzepatide-b12",
               "tirzepatide-b6",
               "tirzepatide-ondansetron"
-            ],
-            "form": "",
-            "featured": false
-          }
-        },
-        "protocol_foundayo": {
-          "type": "protocol",
-          "settings": {
-            "title": "Foundayo",
-            "subtitle": "Needle-free daily GLP-1 pill",
-            "products": [
-              "orforglipron"
             ],
             "form": "",
             "featured": false
@@ -926,7 +901,6 @@
         "group_07",
         "protocol_recomp",
         "protocol_09",
-        "protocol_foundayo",
         "protocol_metabolic",
         "protocol_10",
         "protocol_11",
@@ -1050,7 +1024,10 @@
         "price_prefix": "Starting at",
         "price_unit": "/mo",
         "cta_label": "Start intake",
-        "provider_note": "A licensed provider decides if it's right for you."
+        "provider_note": "A licensed provider decides if it's right for you.",
+        "hidden_products": [
+          "orforglipron"
+        ]
       }
     },
     "steps": {

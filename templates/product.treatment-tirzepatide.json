@@ -23,12 +23,6 @@
         "summary": "A once-weekly medicine that acts like two natural gut hormones (GIP and GLP-1) that help regulate appetite, fullness, and blood sugar."
       },
       "blocks": {
-        "badge_1": {
-          "type": "badge",
-          "settings": {
-            "text": "Third-party lab tested"
-          }
-        },
         "what_it_is": {
           "type": "detail",
           "settings": {
@@ -67,7 +61,6 @@
         }
       },
       "block_order": [
-        "badge_1",
         "what_it_is",
         "how_taken",
         "side_effects",

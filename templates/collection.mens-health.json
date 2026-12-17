@@ -145,7 +145,6 @@
         "products_count": 3,
         "products": [
           "vitality-stack",
-          "orforglipron",
           "tesamorelin",
           "recomp-stack",
           "metabolic-reset",
@@ -168,7 +167,7 @@
           "type": "goal",
           "settings": {
             "title": "Lose weight",
-            "subtitle": "GLP-1 and needle-free options"
+            "subtitle": "GLP-1 options"
           }
         },
         "pick_w1": {
@@ -190,17 +189,6 @@
             "name": "",
             "subtitle": "",
             "form": "Weekly injection",
-            "variant_form": ""
-          }
-        },
-        "pick_w3": {
-          "type": "pick",
-          "settings": {
-            "label": "Also consider",
-            "product": "orforglipron",
-            "name": "",
-            "subtitle": "",
-            "form": "Daily pill",
             "variant_form": ""
           }
         },
@@ -286,7 +274,7 @@
             "label": "Recommended start",
             "product": "wolverine-blend",
             "name": "",
-            "subtitle": "BPC-157 + TB-500 (the 'Wolverine' stack)",
+            "subtitle": "BPC-157 + TB-500",
             "form": "Injection",
             "variant_form": ""
           }
@@ -477,7 +465,6 @@
         "goal_01",
         "pick_w1",
         "pick_w2",
-        "pick_w3",
         "goal_05",
         "pick_06",
         "pick_07",
@@ -572,18 +559,6 @@
               "tirzepatide-b12",
               "tirzepatide-b6",
               "tirzepatide-ondansetron"
-            ],
-            "form": "",
-            "featured": false
-          }
-        },
-        "protocol_foundayo": {
-          "type": "protocol",
-          "settings": {
-            "title": "Foundayo",
-            "subtitle": "Needle-free daily GLP-1 pill",
-            "products": [
-              "orforglipron"
             ],
             "form": "",
             "featured": false
@@ -737,7 +712,7 @@
           "type": "protocol",
           "settings": {
             "title": "Restore Blend",
-            "subtitle": "BPC-157 + TB-500 (the 'Wolverine' stack)",
+            "subtitle": "BPC-157 + TB-500",
             "products": [
               "wolverine-blend"
             ],
@@ -821,7 +796,6 @@
         "group_04",
         "protocol_recomp",
         "protocol_06",
-        "protocol_foundayo",
         "protocol_metabolic",
         "protocol_07",
         "protocol_08",
@@ -930,7 +904,10 @@
         "price_prefix": "Starting at",
         "price_unit": "/mo",
         "cta_label": "Start intake",
-        "provider_note": "A licensed provider decides if it's right for you."
+        "provider_note": "A licensed provider decides if it's right for you.",
+        "hidden_products": [
+          "orforglipron"
+        ]
       }
     },
     "steps": {

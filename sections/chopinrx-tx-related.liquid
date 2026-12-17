@@ -24,10 +24,13 @@
     assign source = product.collections.first
   endif
 
+  # Foundayo is a branded medicine, so it is never shown next to compounded ones.
+  assign branded_handle = 'orforglipron'
+
   assign shown = 0
-  if source != blank
+  if source != blank and product.handle != branded_handle
     for p in source.products limit: 20
-      if p.id != product.id and p.available
+      if p.id != product.id and p.available and p.handle != branded_handle
         assign shown = shown | plus: 1
       endif
     endfor
@@ -53,7 +56,7 @@
         <ul class="chx-txrelated__track" role="list">
           {%- assign count = 0 -%}
           {%- for p in source.products limit: 20 -%}
-            {%- if p.id == product.id or p.available == false -%}{%- continue -%}{%- endif -%}
+            {%- if p.id == product.id or p.available == false or p.handle == branded_handle -%}{%- continue -%}{%- endif -%}
             {%- if count >= limit -%}{%- break -%}{%- endif -%}
             {%- assign count = count | plus: 1 -%}
             <li class="chx-txrelated__slide">

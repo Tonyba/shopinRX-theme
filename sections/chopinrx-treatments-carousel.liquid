@@ -70,6 +70,7 @@
       <div class="chx-carousel__viewport" data-chx-carousel-viewport>
         <ul class="chx-carousel__container" role="list">
           {%- assign shown = 0 -%}
+          {%- assign hidden_handles = section.settings.hidden_products | map: 'handle' -%}
           {%- for product in tab.products -%}
             {%- liquid
               # A goal collection holds programs and treatments alike, so the
@@ -78,6 +79,10 @@
               # before the filter and cut the tab short.
               if shown >= section.settings.products_count
                 break
+              endif
+
+              if hidden_handles contains product.handle
+                continue
               endif
 
               if primary != blank
@@ -535,6 +540,12 @@
       "label": "Tabs",
       "info": "One tab per collection, in this order. The first tab is selected.",
       "limit": 8
+    },
+    {
+      "type": "product_list",
+      "id": "hidden_products",
+      "label": "Hidden products",
+      "info": "Products to leave out of every tab."
     },
     {
       "type": "collection",
